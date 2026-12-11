@@ -1,0 +1,46 @@
+name: Build MAX TASK APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Create Debug Keystore & Get SHA-1
+        run: |
+          mkdir -p ~/.config/.android
+          keytool -genkey -v -keystore ~/.config/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          chmod +x gradlew
+          ./gradlew signingReport
+
+      - name: Build Debug APK
+        run: |
+          ./gradlew :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAX-TASK-DEBUG-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          

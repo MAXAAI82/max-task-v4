@@ -1,0 +1,13 @@
+{
+  "name": "max-task-functions",
+  "version": "1.0.0",
+  "description": "Server-side Cloud Functions for Max Task (AdMob SSV verification, referral triggers, FCM notifications, admin password bootstrap)",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  }
+}

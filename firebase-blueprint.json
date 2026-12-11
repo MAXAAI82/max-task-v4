@@ -1,0 +1,510 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the administrator" },
+        "email": { "type": "string", "description": "Verified administrator email" },
+        "grantedBy": { "type": "string", "description": "UID of the admin who granted access" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "AdminSecurityConfig": {
+      "title": "AdminSecurityConfig",
+      "description": "Server-side salted PBKDF2 hash for secret admin panel verification",
+      "type": "object",
+      "properties": {
+        "passwordHash": { "type": "string", "description": "Hex-encoded PBKDF2-HMAC-SHA256 hash" },
+        "passwordSalt": { "type": "string", "description": "Hex-encoded 16-byte random salt" },
+        "iterations": { "type": "integer", "description": "PBKDF2 iteration count" },
+        "mustChangePassword": { "type": "boolean", "description": "Enforces rotation after first login" },
+        "updatedBy": { "type": "string", "description": "Admin UID who updated the credential" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["passwordHash", "passwordSalt", "iterations", "mustChangePassword", "updatedBy", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global admin-controlled platform settings for ads, referrals, redeem codes, tasks, and UPI withdrawals",
+      "type": "object",
+      "properties": {
+        "adsEnabled": { "type": "boolean" },
+        "dailyAdLimit": { "type": "integer" },
+        "rewardPerAd": { "type": "integer" },
+        "adPlacement": { "type": "string" },
+        "adFrequencyMinutes": { "type": "integer" },
+        "admobAppId": { "type": "string", "description": "Admin-managed AdMob App ID (build-time Manifest ID)" },
+        "rewardedAdUnitId": { "type": "string", "description": "Live Rewarded Ad Unit ID fetched dynamically" },
+        "admobTestMode": { "type": "boolean", "description": "Uses Google official test rewarded ad unit during development" },
+        "unityGameId": { "type": "string", "description": "Live Unity Ads Game ID (default 800523393)" },
+        "unityRewardedPlacementId": { "type": "string", "description": "Live Unity Rewarded Placement ID (default BP_Rewarded_Android)" },
+        "unityInterstitialPlacementId": { "type": "string", "description": "Live Unity Interstitial Placement ID (default BP_Interstitial_Android)" },
+        "unityBannerPlacementId": { "type": "string", "description": "Live Unity Banner Placement ID (default BP_Banner_Android)" },
+        "activeAdProvider": { "type": "string", "description": "Active ad network mode: UNITY, ADMOB, or AUTO_FALLBACK" },
+        "adTestMode": { "type": "boolean", "description": "Test mode flag respected by Unity Ads SDK (default false)" },
+        "enableUnityBanner": { "type": "boolean", "description": "Controls visibility of UnityBannerAdView (default false)" },
+        "enableUnityInterstitial": { "type": "boolean", "description": "Enables optional Unity Interstitial Ads (default false)" },
+        "referralsEnabled": { "type": "boolean" },
+        "referralBonusCoins": { "type": "integer" },
+        "referralConditionText": { "type": "string" },
+        "maxReferralRewards": { "type": "integer" },
+        "redeemEnabled": { "type": "boolean" },
+        "defaultRedeemExpiryDays": { "type": "integer" },
+        "maxRedeemRewardCoins": { "type": "integer" },
+        "minWithdrawalCoins": { "type": "integer" },
+        "maxWithdrawalCoins": { "type": "integer" },
+        "withdrawalRulesText": { "type": "string" },
+        "tasksEnabled": { "type": "boolean" },
+        "withdrawalsEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "adsEnabled",
+        "dailyAdLimit",
+        "rewardPerAd",
+        "adPlacement",
+        "adFrequencyMinutes",
+        "admobAppId",
+        "rewardedAdUnitId",
+        "admobTestMode",
+        "referralsEnabled",
+        "referralBonusCoins",
+        "referralConditionText",
+        "maxReferralRewards",
+        "redeemEnabled",
+        "defaultRedeemExpiryDays",
+        "maxRedeemRewardCoins",
+        "minWithdrawalCoins",
+        "maxWithdrawalCoins",
+        "withdrawalRulesText",
+        "tasksEnabled",
+        "withdrawalsEnabled",
+        "maintenanceMode",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and backend-controlled wallet metrics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "availableBalance": { "type": "integer" },
+        "reservedBalance": { "type": "integer" },
+        "totalEarned": { "type": "integer" },
+        "totalReferralEarnings": { "type": "integer" },
+        "adsCompletedTotal": { "type": "integer" },
+        "accountBlocked": { "type": "boolean" },
+        "activeWithdrawalId": { "type": "string" },
+        "lastPayoutRequestId": { "type": "string" },
+        "lastRedeemCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "referralCode",
+        "availableBalance",
+        "totalEarned",
+        "totalReferralEarnings",
+        "adsCompletedTotal",
+        "accountBlocked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReferralCodeLookup": {
+      "title": "ReferralCodeLookup",
+      "description": "Public code-to-owner lookup isolating user PII",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUid", "ownerName", "createdAt"]
+    },
+    "RedeemCode": {
+      "title": "RedeemCode",
+      "description": "Admin-managed reward redeem code with expiry and usage cap",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "active": { "type": "boolean" },
+        "note": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "code",
+        "rewardCoins",
+        "maxUses",
+        "usedCount",
+        "expiresAt",
+        "active",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RedeemRedemption": {
+      "title": "RedeemRedemption",
+      "description": "Immutable per-user redeem code claim keyed by {code}_{userId}",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "userId", "userName", "userEmail", "rewardCoins", "createdAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Admin-managed reward task",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "instructions": { "type": "string" },
+        "category": { "type": "string", "enum": ["DAILY", "SOCIAL", "SPECIAL", "FEATURED"] },
+        "rewardCoins": { "type": "integer" },
+        "maxCompletions": { "type": "integer" },
+        "currentCompletions": { "type": "integer" },
+        "actionUrl": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "description",
+        "instructions",
+        "category",
+        "rewardCoins",
+        "maxCompletions",
+        "currentCompletions",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaskSubmission": {
+      "title": "TaskSubmission",
+      "description": "User task completion proof awaiting admin approval",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "taskId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "proofText": { "type": "string" },
+        "proofUrl": { "type": "string" },
+        "proofHash": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "userName",
+        "taskId",
+        "taskTitle",
+        "rewardCoins",
+        "proofText",
+        "proofHash",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdClaim": {
+      "title": "AdClaim",
+      "description": "Daily rewarded ad completion record with deterministic slot ID",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "adIndex": { "type": "integer" },
+        "rewardCoins": { "type": "integer" },
+        "adUnitId": { "type": "string" },
+        "verificationSource": { "type": "string", "enum": ["ADMOB_REWARDED_SDK", "ADMOB_SSV_VERIFIED"] },
+        "status": { "type": "string", "enum": ["PENDING_VERIFICATION", "CREDITED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "adIndex",
+        "rewardCoins",
+        "adUnitId",
+        "verificationSource",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "One-time referral attribution record keyed by referredUserId",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string" },
+        "referredUserId": { "type": "string" },
+        "referredUserName": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "bonusCoins": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "CREDITED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referrerUid",
+        "referredUserId",
+        "referredUserName",
+        "referralCode",
+        "bonusCoins",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "User UPI withdrawal request with balance reservation and manual payout verification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "upiId": { "type": "string" },
+        "amountCoins": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "PROCESSING", "PAID", "REJECTED"] },
+        "amountReserved": { "type": "boolean" },
+        "reservedRefunded": { "type": "boolean" },
+        "paymentReference": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "paidAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "userName",
+        "upiId",
+        "amountCoins",
+        "status",
+        "amountReserved",
+        "reservedRefunded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PayoutRequest": {
+      "title": "PayoutRequest",
+      "description": "User Google Play Redeem Code or UPI Cash payout request with coin reservation and admin fulfillment",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "type": { "type": "string", "enum": ["REDEEM_CODE", "UPI"] },
+        "tier": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "upiId": { "type": "string" },
+        "deliveryContact": { "type": "string" },
+        "redeemCode": { "type": "string" },
+        "utr": { "type": "string" },
+        "paymentReference": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "REJECTED"] },
+        "amountReserved": { "type": "boolean" },
+        "reservedRefunded": { "type": "boolean" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "userName",
+        "type",
+        "tier",
+        "amountInr",
+        "coins",
+        "status",
+        "amountReserved",
+        "reservedRefunded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable backend financial ledger entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["TASK_REWARD", "AD_REWARD", "REFERRAL_BONUS", "REDEEM_CODE", "WITHDRAWAL", "WITHDRAWAL_REFUND", "ADMIN_ADJUSTMENT"] },
+        "direction": { "type": "string", "enum": ["CREDIT", "DEBIT"] },
+        "amountCoins": { "type": "integer" },
+        "title": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "direction", "amountCoins", "title", "referenceId", "createdAt"]
+    },
+    "PromoBanner": {
+      "title": "PromoBanner",
+      "description": "Admin-published promotional banner on the home screen",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badge": { "type": "string" },
+        "actionLabel": { "type": "string" },
+        "actionUrl": { "type": "string" },
+        "bannerType": { "type": "string", "enum": ["PROMO", "ANNOUNCEMENT"] },
+        "themeStyle": { "type": "string", "enum": ["VAULT", "REWARDS", "CYAN"] },
+        "active": { "type": "boolean" },
+        "priority": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "badge",
+        "actionLabel",
+        "bannerType",
+        "themeStyle",
+        "active",
+        "priority",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Per-user activity notification",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["TASK", "AD", "REFERRAL", "REDEEM", "WITHDRAWAL", "ANNOUNCEMENT"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "read", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Global admin announcement visible to active users",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["ANNOUNCEMENT", "NEW_TASK", "PROMO"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin UID registry"
+    },
+    "/admin_security/{docId}": {
+      "schema": { "$ref": "#/entities/AdminSecurityConfig" },
+      "description": "Server-side salted PBKDF2 admin password hash"
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Singleton global configuration at /app_settings/global"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and server-authoritative wallet balances"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Personal user notifications"
+    },
+    "/referral_codes/{code}": {
+      "schema": { "$ref": "#/entities/ReferralCodeLookup" },
+      "description": "Referral code owner lookup without PII exposure"
+    },
+    "/redeem_codes/{code}": {
+      "schema": { "$ref": "#/entities/RedeemCode" },
+      "description": "Admin-managed reward redeem codes keyed by uppercase code"
+    },
+    "/redeem_redemptions/{redemptionId}": {
+      "schema": { "$ref": "#/entities/RedeemRedemption" },
+      "description": "Immutable per-user redeem records keyed by {code}_{userId}"
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Admin-managed tasks"
+    },
+    "/task_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/TaskSubmission" },
+      "description": "Task proof submissions keyed by {taskId}_{userId}"
+    },
+    "/ad_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/AdClaim" },
+      "description": "Daily rewarded ad completions keyed by {userId}_{dateKey}_{adIndex}"
+    },
+    "/referrals/{referredUserId}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "One-time referral records keyed by referredUserId"
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Legacy UPI withdrawal requests"
+    },
+    "/payout_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/PayoutRequest" },
+      "description": "Google Play Redeem Code and UPI Cash payout requests"
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Immutable backend wallet transaction ledger"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/PromoBanner" },
+      "description": "Home promotional banners"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global admin announcements"
+    }
+  }
+}

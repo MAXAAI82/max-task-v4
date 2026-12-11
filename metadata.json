@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix Max Task",
+  "description": "Futuristic glass-UI task, daily rewarded ads, referral, wallet, and admin control platform backed by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Max Task</string>
+    <string name="tagline">Next-Gen Reward Intelligence</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_ads">Ads</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="offline_banner">Offline — reconnecting to Max Task Cloud</string>
+    <string name="admin_gate_title">Restricted Admin Vault</string>
+    <string name="admin_panel_title">Command Center</string>
+</resources>
